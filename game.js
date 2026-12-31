@@ -64,8 +64,8 @@
   var viewH = 720;
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    viewW = window.innerWidth;
-    viewH = window.innerHeight;
+    viewW = canvas.clientWidth || window.innerWidth || 1280;
+    viewH = canvas.clientHeight || window.innerHeight || 720;
     canvas.width = Math.floor(viewW * dpr);
     canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -535,6 +535,7 @@
     speedVal.textContent = "328";
     nitroFill.style.width = "82%";
     render();
+    window.addEventListener("load", function () { resize(); render(); });
   } else {
     resetRun();
     requestAnimationFrame(loop);
