@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Synthway 84</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./sandbox-shim.js"></script>
+  <script defer src="./ads.js"></script>
+  <script defer src="./game.js"></script>
+</head>
+<body>
+  <div id="app">
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="hud">
+      <div class="hud-left">
+        <div class="pill"><span class="lbl">SCORE</span><strong id="scoreVal">0</strong></div>
+        <div class="pill"><span class="lbl">TIME</span><strong id="timeVal">35.0s</strong></div>
+        <div class="pill speed-pill"><span class="lbl">KM/H</span><strong id="speedVal">0</strong></div>
+      </div>
+      <div class="hud-right">
+        <div class="nitro-wrap">
+          <span class="lbl">NITRO</span>
+          <div class="nitro-bar"><div id="nitroFill"></div></div>
+        </div>
+        <button id="muteBtn" class="btn-icon" type="button">SFX ON</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden">NEAR MISS +150</div>
+
+    <div id="touchBar" class="hidden">
+      <div class="touch-lr">
+        <button id="leftBtn" class="tbtn" type="button">&larr;</button>
+        <button id="rightBtn" class="tbtn" type="button">&rarr;</button>
+      </div>
+      <button id="nitroTouchBtn" class="tbtn nitro-btn" type="button">NITRO</button>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="card">
+        <div class="eyebrow">OUTRUN ARCADE HIGHWAY</div>
+        <h1>SYNTHWAY 84</h1>
+        <p class="sub">Weave through neon highway traffic, thread near-misses to charge Nitro, and hit checkpoints before time runs out.</p>
+        <div class="hint">A/D or Left/Right Steer · Space Nitro · Auto-Throttle On</div>
+        <button id="playBtn" class="btn-pri" type="button">IGNITION</button>
+      </div>
+    </div>
+
+    <div id="overOverlay" class="overlay hidden">
+      <div class="card">
+        <div class="eyebrow">TIME EXPIRED</div>
+        <h2>CHECKPOINT MISSED</h2>
+        <div class="stats">
+          <div class="sbox"><span class="lbl">SCORE</span><strong id="fScore">0</strong></div>
+          <div class="sbox"><span class="lbl">BEST</span><strong id="fBest">0</strong></div>
+          <div class="sbox"><span class="lbl">STAGE</span><strong id="fStage">1</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="extendBtn" class="btn-sec" type="button">+15s (AD)</button>
+          <button id="retryBtn" class="btn-pri" type="button">RACE AGAIN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
