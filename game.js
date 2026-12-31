@@ -534,8 +534,7 @@
     timeVal.textContent = "26.4s";
     speedVal.textContent = "328";
     nitroFill.style.width = "82%";
-    render();
-    window.addEventListener("load", function () { resize(); render(); });
+    requestAnimationFrame(loop);
   } else {
     resetRun();
     requestAnimationFrame(loop);
